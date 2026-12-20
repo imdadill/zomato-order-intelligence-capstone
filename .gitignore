@@ -7,3 +7,4 @@ chroma_store/
 .ipynb_checkpoints/
 
 .vscode/
+run_*.log

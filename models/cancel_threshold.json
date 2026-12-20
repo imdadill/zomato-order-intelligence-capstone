@@ -1,0 +1,8 @@
+{
+ "threshold": 0.59,
+ "model": "(e) XGBoost scale_pos_weight",
+ "cost_fn_inr": 120.0,
+ "cost_fp_inr": 15.0,
+ "chosen_on": "training out-of-fold predictions (5-fold stratified, seed 42)",
+ "oof_cost_inr_per_1000_orders": 5607.755016722408
+}
