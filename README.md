@@ -21,7 +21,7 @@ Run every command from the repository root with `PYTHONPATH=.` (PowerShell: `$en
 | 1 | `python data/generate_data.py` | writes 8 data files: 12,400 raw order rows, 400 duplicates, cancel rate 0.0653 |
 | 2 | `python scripts/partA_clean_and_audit.py` | all assertions pass; cleaned rows 11,960; train 9,568 / test 2,392; writes `reports/partA_data_audit.md` |
 | 3 | `python scripts/partB_eta.py` | Stage 1: baseline RMSE 14.75, FINAL (lasso) test RMSE 5.58 (62% better, 30% target met); `models/eta_pipeline.joblib`, experiment log |
-| 4 | `python scripts/partB_cancel.py` | Stage 2: 5-approach CV (XGBoost best, near-tie), cost-based threshold 0.60, SHAP additivity asserted; `models/cancel_pipeline.joblib`, `models/cancel_threshold.json` |
+| 4 | `python scripts/partB_cancel.py` | Stage 2: 5-approach CV (XGBoost best, near-tie), cost-based threshold 0.59, SHAP additivity asserted; `models/cancel_pipeline.joblib`, `models/cancel_threshold.json` |
 | 5 | `python scripts/partB_neural.py` | Stage 3: PyTorch MLP vs Stage 2 model; `models/cancel_mlp.pt`, `reports/partB_neural_challenger.md` |
 | 6 | `python scripts/partC_customer_intelligence.py` | K = 3 segments, anomaly detectors scored against truth, item-based RMSE 0.996 vs global-mean 1.176 |
 | 7 | `python scripts/partD_build_index.py` | rebuilds the Chroma collection (18 documents, 151-dimensional vectors) and shows a metadata-filtered query |
