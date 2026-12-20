@@ -37,7 +37,7 @@ pip install -r requirements.txt
 python scripts/partD_build_index.py          # builds chroma_store/ (needed only for /support/ask)
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
-Then open `http://127.0.0.1:8000/docs` for the interactive API. Endpoints: `GET /`, `GET /health`, `GET /info`, `POST /predict/eta`, `POST /predict/cancel-risk`, `POST /support/ask`. Checks: `python tests/api_checks.py`. Release gates: `python mlops/pipeline_gates.py` (non-zero exit status on failure).
+Then open `/docs` for the interactive API. Endpoints: `GET /`, `GET /health`, `GET /info`, `POST /predict/eta`, `POST /predict/cancel-risk`, `POST /support/ask`. Checks: `python tests/api_checks.py`. Release gates: `python mlops/pipeline_gates.py` (non-zero exit status on failure).
 
 ## Data dictionary: `orders.csv` (raw, deliberately dirty)
 
