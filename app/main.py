@@ -3,6 +3,7 @@
 Run:  PYTHONPATH=. uvicorn app.main:app --host 0.0.0.0 --port 8000
 The service only calls the saved pipelines, whose FIRST step is src.features.build_features (with the training
 restaurant counts inside it), so training and serving cannot drift apart.
+The browser frontend in frontend/ is served from the same app under /ui/.
 """
 import hashlib
 import json
@@ -15,6 +16,7 @@ from typing import Literal
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from app.assistant import REFUSAL, get_index
@@ -175,3 +177,8 @@ def support_ask(req: AskRequest):
     MONITOR.record(ms)
     _log("/support/ask", STATE["support_version"], "refused" if refused else "answered", confidence, ms)
     return {"answer": text, "refused": refused, "sources": sources, "guardrails": decisions}
+
+
+# Browser frontend (static files in frontend/). Mounted last so it never shadows an API route.
+if os.path.isdir("frontend"):
+    app.mount("/ui", StaticFiles(directory="frontend", html=True), name="ui")

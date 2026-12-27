@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e8283f">
+<title>Order Intelligence</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="splash" id="splash"><div id="splashLogo"></div><p>Order Intelligence</p></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="app" id="app">
+  <aside class="side" id="side">
+    <div class="brand"><span id="brandLogo"></span><div class="brand-t"><b>Order Intelligence</b><small>ML WORKSPACE</small></div></div>
+    <nav id="nav" aria-label="Main"></nav>
+    <button class="collapse" id="collapse" title="Collapse sidebar" aria-label="Collapse sidebar"></button>
+    <div class="sidefoot"><span class="dot" id="dot2"></span><div class="brand-t"><b id="st2">Checking</b><small>Backend connection</small></div></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="wrap">
+    <header class="top">
+      <button class="icon-btn burger" id="burger" aria-label="Open menu"></button>
+      <div class="crumb"><small>WORKSPACE</small><h3 id="pageTitle">Overview</h3></div>
+      <button class="search" id="openPalette"><span id="searchIc"></span><span class="search-t">Search pages and actions</span><kbd>Ctrl K</kbd></button>
+      <div class="pill"><span class="dot" id="dot"></span><span id="st">checking</span></div>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme"></button>
+    </header>
+    <main id="view"></main>
+  </div>
+</div>
+<div class="palette" id="palette" hidden>
+  <div class="palette-box" role="dialog" aria-label="Command palette">
+    <input id="pq" placeholder="Type a page or action..." autocomplete="off">
+    <ul id="pl"></ul>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
